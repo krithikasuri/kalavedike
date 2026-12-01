@@ -5,9 +5,9 @@ export const trustees: Trustee[] = [
     id: 'pallavi-k-srinivasa',
     name: 'Pallavi K Srinivasa',
     role: 'Trustee',
-    photo: '',
-    photoAlt: '',
-    bio: 'Pallavi K Srinivasa is a trustee of Kalavedike. The trust brings Indian classical music and dance closer to families in Sarjapur Road and surrounding neighbourhoods, making the arts a shared part of community life.',
+    photo: 'assets/trustees/pallavi.jpg',
+    photoAlt: 'Portrait of Pallavi K Srinivasa',
+    bio: 'My world brings together the discipline of business and the freedom of artistic expression.\n\nAs a senior business leader, I am passionate about ideas, people, growth, and creating meaningful impact. My love for art gives me the space to explore beauty, imagination, and perspectives beyond the everyday.\n\nThrough KalaVedike, I celebrate creativity as a way to connect people, cultures, and communities.',
     sample: false,
   },
   {

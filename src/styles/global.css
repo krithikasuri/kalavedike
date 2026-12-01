@@ -151,7 +151,7 @@ p { line-height: 1.8; }
 .trustee-photo-label { font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .trustee-card h3 { font-size: 1.65rem; line-height: 1.25; overflow-wrap: anywhere; }
 .trustee-card .eyebrow { font-size: .57rem; margin-bottom: 10px; }
-.trustee-card > p:not(.eyebrow) { color: var(--muted); font-size: .85rem; margin-block: 16px 20px; }
+.trustee-card > p:not(.eyebrow) { color: var(--muted); font-size: .85rem; margin-block: 16px 20px; white-space: pre-line; }
 .community-callout { padding-block: 55px 85px; text-align: center; }
 .community-callout h2 { margin-bottom: 26px; }
 .events-hero { padding-block: 34px 26px; display: grid; grid-template-columns: 1.6fr 1fr; gap: 45px; align-items: center; border-bottom: 1px solid var(--line); }
