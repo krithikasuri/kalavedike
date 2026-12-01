@@ -280,7 +280,7 @@ test('home testimonial carousel supports controls, selectors and keyboard naviga
   await testInfo.attach('Home testimonial carousel', { path, contentType: 'image/png' })
 })
 
-test('about renders the revised story, vision, offerings and supplied trustees', async ({ page }, testInfo) => {
+test('about renders the story, vision and supplied trustees without What We Do', async ({ page }, testInfo) => {
   await page.goto('/#/about')
   const main = page.getByRole('main')
   await expect(main.getByRole('heading', { level: 1, name: 'About Kalavedike', exact: true })).toBeVisible()
@@ -308,11 +308,14 @@ test('about renders the revised story, vision, offerings and supplied trustees',
   await expect(main.getByRole('heading', { name: /^More Than a\s*Performance Venue$/ })).toHaveCount(0)
   await expect(vision.getByRole('heading', { name: 'Our Vision', exact: true })).toBeVisible()
   await expect(vision.locator('.vision-statement p')).toHaveText(approvedVision)
-  const offerings = main.getByRole('region', { name: 'What We Do', exact: true })
-  await expect(offerings.getByRole('heading', { name: 'What We Do', exact: true })).toBeVisible()
-  await expect(offerings.getByText(about.offeringsIntroduction, { exact: true })).toBeVisible()
-  await expect(offerings.getByRole('listitem')).toHaveText(about.offerings)
-  await expect(offerings.getByText(about.offeringsConclusion, { exact: true })).toBeVisible()
+  await expect(main.getByRole('region', { name: 'What We Do', exact: true })).toHaveCount(0)
+  await expect(main.getByRole('heading', { name: 'What We Do', exact: true })).toHaveCount(0)
+  for (const text of [
+    'Celebrating our artistic traditions',
+    'Kalavedike is a platform dedicated to celebrating and promoting Indian classical performing arts, including:',
+    'Other traditional and classical performing art forms',
+  ]) await expect(main.getByText(text, { exact: true })).toHaveCount(0)
+  await expect(main.getByText(/we aim to bring accomplished and upcoming artists and appreciative audiences together/)).toHaveCount(0)
   const trusteeSection = main.getByRole('region', { name: 'Meet our trustees.', exact: true })
   await expect(trusteeSection).toContainText('The founding members form the trust that guides Kalavedike')
   await expect(trusteeSection).toContainText('Additional trustee biographies and photographs will be added when available.')

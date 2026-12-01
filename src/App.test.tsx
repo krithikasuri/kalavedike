@@ -127,15 +127,21 @@ describe('Kalavedike pages', () => {
     expect(screen.getByRole('heading', { name: 'Update sponsors' })).toBeInTheDocument()
   })
 
-  it('renders the revised About narrative and vision without the redundant community section', () => {
+  it('renders the About narrative, vision and trustees without What We Do', () => {
     window.history.replaceState(null, '', '/#/about')
     render(<App />)
     const main = within(screen.getByRole('main'))
-    for (const paragraph of [...about.introduction, ...about.story, ...about.join, about.offeringsIntroduction, about.offeringsConclusion, site.vision, site.visionCommunity]) {
+    for (const paragraph of [...about.introduction, ...about.story, ...about.join, site.vision, site.visionCommunity]) {
       expect(main.getByText(paragraph)).toBeInTheDocument()
     }
-    for (const offering of about.offerings) expect(main.getByText(offering)).toBeInTheDocument()
-    for (const heading of ['Our Story', 'Our Vision', 'What We Do', 'Join Us on This Journey']) {
+    expect(main.queryByRole('heading', { name: 'What We Do' })).not.toBeInTheDocument()
+    expect(main.queryByRole('region', { name: 'What We Do' })).not.toBeInTheDocument()
+    for (const text of [
+      'Celebrating our artistic traditions',
+      'Kalavedike is a platform dedicated to celebrating and promoting Indian classical performing arts, including:',
+      'Other traditional and classical performing art forms',
+    ]) expect(main.queryByText(text)).not.toBeInTheDocument()
+    for (const heading of ['Our Story', 'Our Vision', 'Join Us on This Journey']) {
       expect(main.getByRole('heading', { name: heading })).toBeInTheDocument()
     }
     expect(main.getByText(about.subtitle)).toBeInTheDocument()
@@ -144,7 +150,7 @@ describe('Kalavedike pages', () => {
     const vision = within(main.getByRole('region', { name: 'Our Vision' }))
     expect(vision.getAllByText('We believe that when the arts become part of everyday community life, they do more than entertain. They inspire curiosity, deepen cultural connections, and help preserve a rich heritage for future generations.')).toHaveLength(1)
     expect(main.getByText("We believe that appreciating the arts shouldn't always require travelling across the city battling heavy traffic.")).toBeInTheDocument()
-    expect(main.getByText(/we aim to bring accomplished and upcoming artists and appreciative audiences together/)).toBeInTheDocument()
+    expect(main.queryByText(/we aim to bring accomplished and upcoming artists and appreciative audiences together/)).not.toBeInTheDocument()
     expect(main.getByText(`${site.name} | ${site.signature}`)).toBeInTheDocument()
     expect(main.getByText(/travelling over 90 minutes each way/)).toBeInTheDocument()
     expect(main.getByText(/Malleswaram, Basavanagudi, and Banashankari/)).toBeInTheDocument()

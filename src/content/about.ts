@@ -11,14 +11,6 @@ export const about = {
     'Kalavedike was founded by a group of like-minded individuals, united by a shared passion for Indian classical performing arts and a desire to make them more accessible to their own community.',
     'What began as a simple idea, to bring quality classical performances closer to home, evolved into a collective initiative. Today, the founding members form the trust that guides Kalavedike, driven by their love for the arts and their commitment to nurturing a vibrant cultural environment in the neighbourhood.',
   ],
-  offeringsIntroduction: 'Kalavedike is a platform dedicated to celebrating and promoting Indian classical performing arts, including:',
-  offerings: [
-    'Carnatic and Hindustani Classical Music',
-    'Instrumental Music',
-    'Bharatanatyam, Odissi, and Kathak',
-    'Other traditional and classical performing art forms',
-  ],
-  offeringsConclusion: 'Through thoughtfully curated performances and cultural gatherings, we aim to bring accomplished and upcoming artists and appreciative audiences together, creating meaningful opportunities to experience and celebrate our artistic traditions.',
   join: [
     "Whether you are a lifelong connoisseur of classical arts, a curious newcomer, or a parent hoping to introduce your children to India's artistic heritage, Kalavedike welcomes you.",
     'Together, let us make our neighbourhood a thriving destination for Indian classical performing arts.',

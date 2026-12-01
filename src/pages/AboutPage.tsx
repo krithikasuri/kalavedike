@@ -40,14 +40,6 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="about-narrative container section-pad" aria-labelledby="offerings-title">
-        <p className="eyebrow">Celebrating our artistic traditions</p>
-        <h2 id="offerings-title">What We <em>Do</em></h2>
-        <p>{about.offeringsIntroduction}</p>
-        <ul className="offering-list">{about.offerings.map((offering) => <li key={offering}>{offering}</li>)}</ul>
-        <p>{about.offeringsConclusion}</p>
-      </section>
-
       <section className="container section-pad" aria-labelledby="trustees-heading">
         <div className="section-heading">
           <div><p className="eyebrow">The people behind the purpose</p><h2 id="trustees-heading">Meet our <em>trustees.</em></h2></div>
