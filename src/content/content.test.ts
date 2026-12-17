@@ -22,6 +22,9 @@ describe('site content', () => {
     for (const event of events) {
       expect(event.sample).toBe(false)
       if (event.photo) expect(existsSync(join(process.cwd(), 'public', event.photo)), `Missing event photo: public/${event.photo}`).toBe(true)
+      for (const artist of event.artists ?? []) {
+        if (artist.photo) expect(existsSync(join(process.cwd(), 'public', artist.photo)), `Missing artist photo: public/${artist.photo}`).toBe(true)
+      }
     }
     for (const sponsor of sponsors) {
       if (!sponsor.placeholder) expect(existsSync(join(process.cwd(), 'public', sponsor.logo)), `Missing sponsor logo: public/${sponsor.logo}`).toBe(true)

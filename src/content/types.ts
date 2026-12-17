@@ -8,7 +8,7 @@ interface ProgramDetails {
   description: string
   sample: boolean
   tentative?: boolean
-  artists?: { name: string; url?: string }[]
+  artists?: { name: string; url?: string; photo?: string; photoAlt?: string }[]
   photo?: string
   photoAlt?: string
 }

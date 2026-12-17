@@ -45,6 +45,14 @@ it('renders missing artists honestly without creating fake links', () => {
   expect(screen.getByRole('img')).toHaveAttribute('src', expect.stringContaining('assets/illustrations/carnatic.svg'))
 })
 
+it('shows a small artist photo when supplied and initials otherwise', () => {
+  const [event] = parseEvents([{ ...data, photo: '', artists: [{ name: 'Test artist', url: 'https://example.com/performer', photo: 'assets/artists/test.jpg', photoAlt: 'Portrait of Test artist' }, { name: 'Accompanying artist' }] }])
+  const { container } = render(<EventDetails event={event} />)
+  expect(screen.getByRole('img', { name: 'Portrait of Test artist' })).toHaveAttribute('src', expect.stringContaining('assets/artists/test.jpg'))
+  expect(container.querySelector('.artist-initials')).toHaveTextContent('AA')
+  expect(screen.getByRole('link', { name: /Test artist/ })).toHaveAttribute('href', 'https://example.com/performer')
+})
+
 it('renders a sponsor bio, linked website and logo directly from JSON-shaped data', () => {
   const [sponsor] = parseSponsors([{ id: 'test-sponsor', name: 'Test sponsor', bio: 'Supporting local performing arts.', website: 'https://example.com', logo: 'assets/branding/mark.svg' }])
   render(<SponsorCard sponsor={sponsor} />)

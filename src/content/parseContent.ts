@@ -92,10 +92,12 @@ export function parseEvents(input: unknown): Program[] {
       sample: false,
       artists: artists.map((artist: unknown, index: number) => {
         const artistPath = `${path}.artists[${index}]`
-        const person = record(artist, artistPath, ['name', 'url'])
+        const person = record(artist, artistPath, ['name', 'url', 'photo', 'photoAlt'])
         const name = text(person, 'name', artistPath, true)
         const url = text(person, 'url', artistPath)
-        return { name, ...(url ? { url: website(url, `${artistPath}.url`) } : {}) }
+        const photo = image(text(person, 'photo', artistPath), `${artistPath}.photo`)
+        const photoAlt = text(person, 'photoAlt', artistPath)
+        return { name, ...(url ? { url: website(url, `${artistPath}.url`) } : {}), ...(photo ? { photo, photoAlt: photoAlt || `Photo of ${name}` } : {}) }
       }),
       photo: image(text(value, 'photo', path), `${path}.photo`),
       photoAlt: text(value, 'photoAlt', path),

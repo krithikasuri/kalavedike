@@ -205,7 +205,10 @@ p { line-height: 1.8; }
 .details-body dd { margin: 0; }
 .details-body, .details-body dd { min-width: 0; overflow-wrap: anywhere; }
 .event-artists { list-style: none; margin: 0; padding: 0; }
-.event-artists li + li { margin-top: 6px; }
+.event-artists li { display: flex; align-items: center; gap: 12px; }
+.event-artists li + li { margin-top: 10px; }
+.artist-thumb { width: 48px; height: 48px; flex: none; border-radius: 50%; object-fit: cover; object-position: center top; border: 1px solid var(--line); background: var(--linen); }
+.artist-initials { display: grid; place-items: center; font-family: var(--serif); font-size: 1rem; color: var(--wine); }
 .event-artists a { color: var(--wine); text-decoration: underline; text-underline-offset: 3px; }
 .event-details > img { object-fit: contain; background: var(--paper); }
 .inline-notice { padding: 15px; border-left: 3px solid var(--gold); background: var(--linen); font-size: .85rem; margin-block: 15px; }

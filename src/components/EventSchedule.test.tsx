@@ -7,17 +7,23 @@ import type { Program } from '../content/types'
 
 const now = new Date('2026-11-17T04:30:00Z')
 
+function dateOnlyProposal() {
+  const proposal = events.find((event) => event.date && event.tentative)
+  if (!proposal?.date) throw new Error('Expected a date-only proposal in events.json')
+  return proposal
+}
+
 describe('event season overview', () => {
   it('shows all twelve real program dates together without empty calendar days', () => {
     const { container } = render(<EventSchedule programs={events} now={now} onSelect={vi.fn()} />)
     const list = screen.getByRole('list', { name: 'Programs for 2027' })
     expect(within(list).getAllByRole('listitem')).toHaveLength(12)
-    expect([...list.querySelectorAll('time')].map((time) => time.dateTime)).toEqual(events.map((event) => event.date))
+    expect([...list.querySelectorAll('time')].map((time) => time.dateTime)).toEqual(events.map((event) => event.startsAt ?? event.date))
     expect(screen.getByRole('region', { name: '2027 season' })).toBeInTheDocument()
     expect(screen.queryByRole('table')).not.toBeInTheDocument()
     expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
     expect(screen.getAllByText('Next up')).toHaveLength(1)
-    expect(screen.getAllByText('Time to be announced')).toHaveLength(12)
+    expect(screen.getAllByText('Time to be announced')).toHaveLength(events.filter((event) => !event.startsAt).length)
     expect(container).not.toHaveTextContent('12:00')
   })
 
@@ -81,9 +87,11 @@ describe('event season overview', () => {
   })
 
   it('keeps a date-only proposal upcoming through its IST date without claiming it happened', () => {
-    const view = render(<EventSchedule programs={[events[0]]} now={new Date('2027-01-23T18:29:59Z')} onSelect={vi.fn()} />)
+    const proposal = dateOnlyProposal()
+    const nextIstDay = Date.parse(`${proposal.date}T00:00:00+05:30`) + 86_400_000
+    const view = render(<EventSchedule programs={[proposal]} now={new Date(nextIstDay - 1000)} onSelect={vi.fn()} />)
     expect(screen.getByText('Next up')).toBeInTheDocument()
-    view.rerender(<EventSchedule programs={[events[0]]} now={new Date('2027-01-23T18:30:00Z')} onSelect={vi.fn()} />)
+    view.rerender(<EventSchedule programs={[proposal]} now={new Date(nextIstDay)} onSelect={vi.fn()} />)
     expect(screen.getByText('Date passed')).toBeInTheDocument()
     expect(screen.queryByText('Next up')).not.toBeInTheDocument()
     expect(screen.getByText('Proposed date')).toBeInTheDocument()
@@ -92,7 +100,7 @@ describe('event season overview', () => {
 
   it('does not strand the view in an unavailable year after a schedule refresh', () => {
     const view = render(<EventSchedule programs={events} now={now} onSelect={vi.fn()} />)
-    const source = events[0]
+    const source = dateOnlyProposal()
     if (source.date === undefined) throw new Error('Expected a date-only spreadsheet program')
     const nextSeason: Program = { ...source, date: '2028-01-22' }
     view.rerender(<EventSchedule programs={[nextSeason]} now={now} onSelect={vi.fn()} />)

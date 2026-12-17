@@ -40,7 +40,7 @@ async function selectYear(page: Page, year: number) {
 async function expectDetails(page: Page, event: Program) {
   const details = page.getByRole('article', { name: event.title, exact: true })
   await expect(details).toBeVisible()
-  await expect(details.locator('img')).toBeVisible()
+  await expect(details.locator(':scope > img, :scope > .artwork-unavailable').first()).toBeVisible()
   await expect(details.locator('dt')).toHaveText(['When', 'Where', 'Artists'])
   await expect(details.locator('dd').nth(0)).toHaveText(formatEventRange(event))
   await expect(details.locator('dd').nth(1)).toHaveText(event.venue)
@@ -318,7 +318,7 @@ test('about renders the story, vision and supplied trustees without What We Do',
   await expect(main.getByText(/we aim to bring accomplished and upcoming artists and appreciative audiences together/)).toHaveCount(0)
   const trusteeSection = main.getByRole('region', { name: 'Meet our trustees.', exact: true })
   await expect(trusteeSection).toContainText('The founding members form the trust that guides Kalavedike')
-  await expect(trusteeSection).toContainText('Additional trustee biographies and photographs will be added when available.')
+  await expect(trusteeSection).not.toContainText('Additional trustee biographies and photographs will be added when available.')
   await expect(trusteeSection.locator('.trustee-card')).toHaveCount(5)
   for (const { name, bio, photo, photoAlt } of trustees) {
     const card = trusteeSection.getByRole('article').filter({ has: page.getByRole('heading', { name, exact: true }) })
@@ -578,6 +578,11 @@ test('configured artist links are usable external links without turning unlinked
     for (const [index, artist] of event.artists!.entries()) {
       const item = artists.nth(index)
       await expect(item).toContainText(artist.name)
+      if (artist.photo) {
+        const thumb = item.getByRole('img', { name: artist.photoAlt, exact: true })
+        await expect(thumb).toBeVisible()
+        expect(new URL((await thumb.getAttribute('src'))!, page.url()).href).toBe(new URL(artist.photo, page.url().split('#')[0]).href)
+      }
       if (artist.url) {
         const link = item.getByRole('link')
         await expect(link).toHaveAttribute('href', artist.url)

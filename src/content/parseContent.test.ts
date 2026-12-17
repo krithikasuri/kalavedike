@@ -45,6 +45,11 @@ describe('editable event JSON', () => {
     expect(parseEvents([])).toEqual([])
   })
 
+  it('accepts a local artist photo and defaults its alternative text', () => {
+    const [parsed] = parseEvents([{ ...event, artists: [{ name: 'Test performer', photo: 'assets/artists/test.jpg' }] }])
+    expect(parsed.artists).toEqual([{ name: 'Test performer', photo: 'assets/artists/test.jpg', photoAlt: 'Photo of Test performer' }])
+  })
+
   it.each([
     [{ date: '2027-02-29' }, '.date'],
     [{ date: '01/23/2027' }, '.date'],
@@ -65,6 +70,7 @@ describe('editable event JSON', () => {
     [{ photo: '../secret.jpg' }, '.photo'],
     [{ photo: 'https://example.com/photo.jpg' }, '.photo'],
     [{ photo: 'assets/../secret.jpg' }, '.photo'],
+    [{ artists: [{ name: 'Artist', photo: 'https://example.com/artist.jpg' }] }, '.artists[0].photo'],
     [{ timee: '18:30' }, '.timee'],
   ])('rejects invalid field updates %j with an actionable location', (update, message) => {
     expect(() => parseEvents([{ ...event, ...update }])).toThrow(message)

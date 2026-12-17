@@ -1,17 +1,24 @@
 [
   {
     "id": "calendar-2027-01-23-carnatic-vocal-1",
-    "title": "Carnatic Vocal 1",
+    "title": "Carnatic Vocal - Sreevalsan J Menon",
     "artForm": "Carnatic music",
-    "date": "2027-01-23",
-    "time": "",
+    "date": "2027-01-30",
+    "time": "18:00",
     "endTime": "",
     "venue": "Venue to be announced",
-    "artists": [],
+    "artists": [
+      {
+        "name": "Sreevalsan J. Menon",
+        "url": "https://en.wikipedia.org/wiki/Sreevalsan_J._Menon",
+        "photo": "assets/artists/sreevalsan-j-menon.jpg",
+        "photoAlt": "Portrait of Sreevalsan J. Menon"
+      }
+    ],
     "photo": "",
     "photoAlt": "",
-    "description": "A proposed Carnatic vocal program. Artist, time, and venue are to be announced.",
-    "tentative": true
+    "description": "A Carnatic vocal concert by Sreevalsan J. Menon. Venue to be announced.",
+    "tentative": false
   },
   {
     "id": "calendar-2027-02-13-bharatanatyam-1",
@@ -85,16 +92,21 @@
   },
   {
     "id": "calendar-2027-07-10-carnatic-vocal-3",
-    "title": "Carnatic Vocal 3",
+    "title": "Carnatic Instrumental - Veena - Ramana Balachandhran",
     "artForm": "Carnatic music",
     "date": "2027-07-10",
     "time": "",
     "endTime": "",
     "venue": "Venue to be announced",
-    "artists": [],
+    "artists": [
+      {
+        "name": "Ramana Balachandhran",
+        "url": "https://ramanabalachandhran.com/"
+      }
+    ],
     "photo": "",
     "photoAlt": "",
-    "description": "A proposed Carnatic vocal program. Artist, time, and venue are to be announced.",
+    "description": "A proposed Carnatic veena program by Ramana Balachandhran. Time and venue are to be announced.",
     "tentative": true
   },
   {

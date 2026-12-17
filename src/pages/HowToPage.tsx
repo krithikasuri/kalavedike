@@ -58,7 +58,7 @@ export function HowToPage() {
               <div><dt>Date</dt><dd><code>2027-01-23</code> means 23 January 2027: year-month-day.</dd></div>
               <div><dt>Time</dt><dd><code>18:30</code> means 6:30 pm. All times are in India Standard Time. Leave <code>time</code> and <code>endTime</code> as <code>""</code> if unknown. An end time is optional.</dd></div>
               <div><dt>Art form</dt><dd>Use exactly: Carnatic music, Hindustani music, Bharatanatyam, Kathak, or Odissi.</dd></div>
-              <div><dt>Artists</dt><dd>Each artist has a <code>name</code> and optional <code>url</code> starting with <code>https://</code>. Copy an artist entry to add another. Use <code>"artists": []</code> if none are announced.</dd></div>
+              <div><dt>Artists</dt><dd>Each artist has a <code>name</code> and optional <code>url</code> starting with <code>https://</code>. Optionally add <code>photo</code> (for example <code>assets/artists/name.jpg</code>, saved under <code>public\assets\artists</code>) and <code>photoAlt</code> to show a small round portrait beside the name; without a photo, initials are shown. Use only photos you have permission or a free licence to publish. Copy an artist entry to add another. Use <code>"artists": []</code> if none are announced.</dd></div>
               <div><dt>Photo</dt><dd>Leave <code>photo</code> as <code>""</code> to keep the illustration, or upload a photo as explained below. <code>photoAlt</code> is a short description for people who cannot see the image.</dd></div>
               <div><dt>Proposed?</dt><dd>Keep <code>"tentative": true</code> for a proposal. Change it to <code>false</code> only when the program is confirmed. Do not put quotation marks around true or false.</dd></div>
             </dl>

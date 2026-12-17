@@ -83,7 +83,7 @@ Illustrative editing example, not a confirmed booking:
 - `date` is **YYYY-MM-DD**. `time` and optional `endTime` use **24-hour HH:mm**, always in **India Standard Time**. No timezone calculation is needed.
 - Leave `time` and `endTime` empty (`""`) if unknown. A start time without an end time is supported; no end time is invented. For an overnight or multi-day program, add `"endDate": "2027-01-24"` with `endTime`; otherwise the end is on the same day.
 - `artForm` must be one of `Carnatic music`, `Hindustani music`, `Bharatanatyam`, `Kathak`, or `Odissi`.
-- Add multiple artists to `artists`. Each has a `name` and optional HTTPS `url` for a website, profile or performance link. Use `[]` when artists are not announced.
+- Add multiple artists to `artists`. Each has a `name` and optional HTTPS `url` for a website, profile or performance link. An artist may also have an optional local `photo` (for example `assets/artists/name.jpg` under `public\assets\artists`) and `photoAlt`, shown as a small round portrait beside the name; initials are shown otherwise. Use only photos you have permission or a free licence to publish. Use `[]` when artists are not announced.
 - `venue` can include the full address. Leave it empty when unknown; the site shows "Venue to be announced".
 - Upload the image first, then set `photo` to its path **without `public/`**. Leave it empty to retain the art-form illustration. Add meaningful `photoAlt` text. Images are displayed on Home cards and in event details, including mobile.
 - Keep `tentative: true` for proposals. Set it to `false` only after confirmation; the pages automatically stop labelling that event as proposed.
