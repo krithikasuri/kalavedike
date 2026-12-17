@@ -175,7 +175,7 @@ describe('Kalavedike pages', () => {
         expect(card.getByText('Photo to follow')).toBeInTheDocument()
       }
     }
-    expect(trusteeSection.getByText('Additional trustee biographies and photographs will be added when available.')).toBeInTheDocument()
+    expect(trusteeSection.queryByText('Additional trustee biographies and photographs will be added when available.')).not.toBeInTheDocument()
     expect(main.queryByText(/Trustee profile 0|Illustrative trust copy|Sample vision and values|Stewardship & vision/)).not.toBeInTheDocument()
     expect(screen.getByRole('complementary', { name: 'Program and gallery notice' })).not.toHaveTextContent(/Trust copy|trustee profiles|vision/i)
   })

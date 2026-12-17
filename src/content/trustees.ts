@@ -38,12 +38,12 @@ export const trustees: Trustee[] = [
     sample: false,
   },
   {
-    id: 'tarini-basavaraju',
-    name: 'Tarini Basavaraju',
+    id: 'tharini-basavaraju',
+    name: 'Tharini Basavaraju',
     role: 'Trustee',
-    photo: '',
-    photoAlt: '',
-    bio: 'Tarini Basavaraju is a trustee of Kalavedike. The trust celebrates Carnatic and Hindustani music, instrumental performances, and classical dance, creating opportunities for people to connect through the arts and keep these traditions part of community life.',
+    photo: 'assets/trustees/tharini.png',
+    photoAlt: 'Portrait of Tharini Basavaraju',
+    bio: 'My musical journey began at the age of five, and what started as a childhood passion has blossomed into a lifelong love and commitment to music and the performing arts. Over the years, I have had the privilege of learning various forms of music, educating and performing, with each experience deepening my connection with the rich cultural heritage of India. Music has been more than just an art form to me; it has been a way of life, a medium of expression, and a journey of continuous learning and discovery. With a deep passion for all Indian art forms, I believe in preserving, promoting, and passing on our artistic traditions to the next generation.\n\nThrough Kalavedike, I aspire to bring various art forms closer to our neighbourhood, creating opportunities for people to experience, appreciate, learn, and celebrate the richness of Indian arts and culture.',
     sample: false,
   },
 ]

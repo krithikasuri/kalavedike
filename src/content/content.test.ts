@@ -40,15 +40,20 @@ describe('site content', () => {
   it('lists the five supplied trustees without inventing offices or personal biographies', () => {
     expect(trustees.map((trustee) => trustee.name)).toEqual([
       'Pallavi K Srinivasa', 'Roopa Sreedharan Madampath', 'Krithika Surianarayanan',
-      'Shanthi Naresh', 'Tarini Basavaraju',
+      'Shanthi Naresh', 'Tharini Basavaraju',
     ])
     expect(new Set(trustees.map((trustee) => trustee.id)).size).toBe(5)
+    expect(trustees[4]).toMatchObject({
+      id: 'tharini-basavaraju',
+      name: 'Tharini Basavaraju',
+      photo: 'assets/trustees/tharini.png',
+      photoAlt: 'Portrait of Tharini Basavaraju',
+      bio: 'My musical journey began at the age of five, and what started as a childhood passion has blossomed into a lifelong love and commitment to music and the performing arts. Over the years, I have had the privilege of learning various forms of music, educating and performing, with each experience deepening my connection with the rich cultural heritage of India. Music has been more than just an art form to me; it has been a way of life, a medium of expression, and a journey of continuous learning and discovery. With a deep passion for all Indian art forms, I believe in preserving, promoting, and passing on our artistic traditions to the next generation.\n\nThrough Kalavedike, I aspire to bring various art forms closer to our neighbourhood, creating opportunities for people to experience, appreciate, learn, and celebrate the richness of Indian arts and culture.',
+    })
     for (const trustee of trustees) {
       expect(trustee.role).toBe('Trustee')
       expect(trustee.sample).toBe(false)
-      if (!['pallavi-k-srinivasa', 'roopa-sreedharan-madampath', 'krithika-surianarayanan', 'shanthi-naresh'].includes(trustee.id)) {
-        expect(trustee.bio).toContain(`${trustee.name} is a trustee of Kalavedike.`)
-      }
+      expect(trustee.bio).not.toContain(`${trustee.name} is a trustee of Kalavedike.`)
       expect(trustee.bio.length).toBeGreaterThan(150)
       if (trustee.photo) {
         expect(trustee.photo).toMatch(/^assets\/trustees\/[^/\\]+\.(jpg|jpeg|png|webp)$/i)
