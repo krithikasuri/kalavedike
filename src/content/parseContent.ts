@@ -112,8 +112,14 @@ export function parseEvents(input: unknown): Program[] {
 }
 
 export function parseSponsors(input: unknown): Sponsor[] {
-  return entries(input, 'sponsors.json', ['id', 'name', 'bio', 'website', 'logo', 'placeholder']).map(({ value, path, id }) => {
-    const common = { id, name: text(value, 'name', path, true), description: text(value, 'bio', path, true) }
+  return entries(input, 'sponsors.json', ['id', 'name', 'bio', 'website', 'logo', 'placeholder', 'testimonial']).map(({ value, path, id }) => {
+    const testimonial = text(value, 'testimonial', path)
+    const common = {
+      id,
+      name: text(value, 'name', path, true),
+      description: text(value, 'bio', path, true),
+      ...(testimonial ? { testimonial } : {}),
+    }
     const logo = image(text(value, 'logo', path), `${path}.logo`)
     const url = text(value, 'website', path)
     if (flag(value, 'placeholder', path)) {

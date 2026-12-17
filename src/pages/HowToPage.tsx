@@ -21,6 +21,7 @@ const sponsorExample = [{
   bio: 'Replace with a short introduction to the sponsor.',
   website: 'https://example.com',
   logo: 'assets/sponsors/sponsor-logo.png',
+  testimonial: 'Add a quote approved by the sponsor.',
   placeholder: false,
 }]
 
@@ -79,17 +80,18 @@ export function HowToPage() {
             <ol>
               <li>Upload the approved logo first, using the image instructions below.</li>
               <li><GitHubLink path="blob/main/src/content/sponsors.json">Open the sponsors file on GitHub</GitHubLink> and click the pencil icon.</li>
-              <li>Replace a placeholder entry with the sponsor&apos;s <code>name</code>, short <code>bio</code>, complete <code>website</code> starting with <code>https://</code>, and <code>logo</code> path.</li>
-              <li>Change <code>"placeholder": true</code> to <code>"placeholder": false</code>. A real sponsor needs both a website and an uploaded logo; the logo and card then become clickable.</li>
+              <li>Replace a placeholder entry with the sponsor&apos;s <code>name</code>, short <code>bio</code>, complete <code>website</code> starting with <code>https://</code>, and <code>logo</code> path. Add <code>testimonial</code> only when the sponsor has approved the exact quote; otherwise leave it out or blank.</li>
+              <li>Change <code>"placeholder": true</code> to <code>"placeholder": false</code>. A real sponsor needs both a website and an uploaded logo; the logo in the carousel then links to that website.</li>
               <li>To add another sponsor, copy a whole entry and give it a unique <code>id</code>. To remove one, delete the whole entry and tidy the comma. Leave <code>[]</code> if removing all sponsors.</li>
+              <li>The Sponsors page carousel uses this list for sponsor names and logos. It clearly marks missing or unapproved testimonials as placeholders and never invents endorsements.</li>
               <li>Follow <strong>Save and publish</strong>. Sponsors appear in the same order as this list.</li>
             </ol>
             <details>
               <summary>Show a sponsor example</summary>
-              <p>Replace the example name, bio, website and logo with approved details. Upload your logo before using its filename. For an existing list, copy only the entry inside the outer square brackets.</p>
+              <p>Replace the example name, bio, website and logo with approved details. Add only a testimonial quote the sponsor has approved. Upload your logo before using its filename. For an existing list, copy only the entry inside the outer square brackets.</p>
               <pre aria-label="Sponsor JSON example"><code>{JSON.stringify(sponsorExample, null, 2)}</code></pre>
             </details>
-            <p>Not ready to name a sponsor? Keep <code>"placeholder": true</code> and leave <code>website</code> and <code>logo</code> as <code>""</code> for a blank, clearly labelled placeholder.</p>
+            <p>Not ready to name a sponsor? Keep <code>"placeholder": true</code> and leave <code>website</code> and <code>logo</code> as <code>""</code> for a blank, clearly labelled placeholder. The Sponsors page wording and registration-number placeholders are in <code>src/content/sponsorPage.ts</code>; the shared contact email is in <code>src/content/site.ts</code>.</p>
           </section>
         </div>
 

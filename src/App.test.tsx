@@ -11,6 +11,15 @@ vi.mock('./content/events', async () => ({
 }))
 vi.mock('./content/sponsors', async () => ({
   sponsors: (await import('./test/siteFixtures')).fixtureSponsors,
+  sponsorTestimonials: (await import('./test/siteFixtures')).fixtureSponsors.map((sponsor) => ({
+    id: sponsor.id,
+    quote: 'An approved sponsor testimonial will be added here.',
+    name: sponsor.name,
+    context: sponsor.description,
+    placeholder: true,
+    logoAlt: `Logo placeholder for ${sponsor.name}`,
+    logoPlaceholder: true,
+  })),
 }))
 
 const firstEventId = 'calendar-2027-01-23-carnatic-vocal-1'
@@ -90,11 +99,16 @@ describe('Kalavedike pages', () => {
     await user.click(nav.getByRole('link', { name: 'Gallery' }))
     expect(screen.getByRole('link', { name: 'View on Instagram (opens in a new tab)' })).toBeInTheDocument()
     await user.click(nav.getByRole('link', { name: 'Sponsors' }))
-    expect(screen.getByRole('heading', { level: 1, name: 'Our sponsors' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Support the arts' })).toBeInTheDocument()
     expect(document.title).toBe('Sponsors | Kalavedike')
-    expect(within(screen.getByRole('main')).getAllByRole('article')).toHaveLength(3)
-    expect(within(screen.getByRole('main')).queryByRole('link', { name: /Visit .* website/ })).not.toBeInTheDocument()
-    expect(screen.getByText(/not confirmed sponsors/)).toBeInTheDocument()
+    const sponsorCarousel = within(screen.getByRole('region', { name: 'Our sponsors and supporters.' }))
+    expect(sponsorCarousel.getByRole('group', { name: '1 of 3' })).toHaveTextContent('An approved sponsor testimonial will be added here.')
+    expect(sponsorCarousel.getByRole('img', { name: 'Logo placeholder for Sponsor name' })).toBeInTheDocument()
+    expect(sponsorCarousel.getByText(/not a real testimonial or endorsement/)).toBeInTheDocument()
+    expect(within(screen.getByRole('main')).getByRole('link', { name: 'info@kalavedike.co.in' })).toHaveAttribute('href', 'mailto:info@kalavedike.co.in')
+    expect(screen.getByText(/Thank you for thinking of Kalavedike/)).toBeInTheDocument()
+    fireEvent.click(sponsorCarousel.getByRole('button', { name: 'Next testimonial' }))
+    expect(sponsorCarousel.getByRole('group', { name: '2 of 3' })).toBeInTheDocument()
     expect(within(screen.getByRole('navigation', { name: 'Footer navigation' })).getByRole('link', { name: 'Sponsors' })).toHaveAttribute('href', '#/sponsors')
     await user.click(nav.getByRole('link', { name: 'Contact us' }))
     expect(screen.getByRole('heading', { level: 1, name: 'Contact us' })).toBeInTheDocument()
@@ -102,6 +116,8 @@ describe('Kalavedike pages', () => {
     expect(screen.getByRole('main')).toHaveFocus()
     expect(document.title).toBe('Contact us | Kalavedike')
     expect(within(screen.getByRole('navigation', { name: 'Footer navigation' })).getByRole('link', { name: 'Contact us' })).toHaveAttribute('href', '#/contact')
+    expect(within(screen.getByRole('main')).getByRole('link', { name: 'info@kalavedike.co.in' })).toHaveAttribute('href', 'mailto:info@kalavedike.co.in')
+    expect(within(screen.getByRole('contentinfo')).getByRole('link', { name: 'info@kalavedike.co.in' })).toHaveAttribute('href', 'mailto:info@kalavedike.co.in')
   })
 
   it('uses the complete approved vision on Home without calling it sample content', () => {
@@ -269,6 +285,7 @@ describe('Kalavedike pages', () => {
     render(<App />)
     expect(screen.getByText(/Our email address has not been published yet/)).toBeInTheDocument()
     expect(screen.getByRole('main').querySelector('a[href^="mailto:"]')).toBeNull()
+    expect(screen.getByRole('contentinfo').querySelector('a[href^="mailto:"]')).toBeNull()
     expect(within(screen.getByRole('main')).getByRole('link', { name: /@bellezeakalavedike/ })).toHaveAttribute('href', site.instagram)
   })
 
@@ -276,7 +293,8 @@ describe('Kalavedike pages', () => {
     site.email = 'contact@example.org'
     window.history.replaceState(null, '', '/#/contact')
     render(<App />)
-    expect(screen.getByRole('link', { name: 'contact@example.org' })).toHaveAttribute('href', 'mailto:contact@example.org')
+    expect(within(screen.getByRole('main')).getByRole('link', { name: 'contact@example.org' })).toHaveAttribute('href', 'mailto:contact@example.org')
+    expect(within(screen.getByRole('contentinfo')).getByRole('link', { name: 'contact@example.org' })).toHaveAttribute('href', 'mailto:contact@example.org')
     expect(screen.queryByText(/Our email address has not been published yet/)).not.toBeInTheDocument()
   })
 

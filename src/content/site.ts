@@ -8,7 +8,7 @@ export const site = {
   logo: 'assets/branding/instagram-logo.jpg',
   instagram: 'https://www.instagram.com/bellezeakalavedike/',
   instagramHandle: '@bellezeakalavedike',
-  email: '',
+  email: 'info@kalavedike.co.in',
   vision: 'To create a vibrant cultural space where the richness of Indian classical performing arts is accessible to everyone, right in their neighbourhood.',
   visionCommunity: 'We envision a community where distance is no longer a barrier to experiencing the beauty of music and dance, where artists find an appreciative audience, and where the next generation grows up surrounded by the richness of our artistic heritage.',
   visionHeritage: 'We believe that when the arts become part of everyday community life, they do more than entertain. They inspire curiosity, deepen cultural connections, and help preserve a rich heritage for future generations.',

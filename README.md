@@ -42,7 +42,7 @@ The browser runner starts its own development server on port 4178, builds the pr
 - **Events:** compact, chronological season overview showing every listed program without empty calendar days. Music/Dance filters include program counts; a year selector appears only when multiple seasons are available. The same event list adapts from desktop cards to mobile rows. A direct program link looks like `/#/events?event=calendar-2027-01-23-carnatic-vocal-1`.
 - **Gallery:** a direct Instagram action for photos and updates. No placeholder thumbnails, fictional albums, art-form filters, or sample descriptions are displayed.
 - **Contact us:** questions about Kalavedike and its programs, an email link when configured, and the Instagram contact option. Linked from both header and footer.
-- **Sponsors:** three clearly labelled placeholder spaces with blank logo areas and inactive website text. No sponsor affiliation or external website is invented.
+- **Sponsors:** the trust's purpose and registration details, information about eligible 80G donations and registered CSR funding, a contact email, and a carousel for sponsor names, logos and approved testimonials. Placeholder content is labelled and never presented as a real endorsement.
 
 ## Easy content updates: edit two JSON files
 
@@ -101,11 +101,12 @@ Illustrative editing example; replace the sample details with approved sponsor c
   "bio": "A short introduction to the sponsor and their support for the arts.",
   "website": "https://example.com",
   "logo": "assets/sponsors/community-sponsor.png",
+  "testimonial": "A quote approved by the sponsor.",
   "placeholder": false
 }
 ```
 
-Upload the logo, fill in `name`, `bio` and the complete HTTPS `website`, and set `placeholder` to `false`. The whole card, including its logo, links to that website. To retain a blank placeholder, set `placeholder: true` and leave `website` and `logo` empty. Add/remove objects to change the number of sponsors; there is no fixed limit or code change.
+Upload the logo, fill in `name`, `bio` and the complete HTTPS `website`, and set `placeholder` to `false`. Add `testimonial` only after the sponsor approves the exact quote. The sponsor's logo links to its website in the carousel. To retain a blank placeholder, set `placeholder: true` and leave `website` and `logo` empty. Add/remove objects to change the number of sponsors; there is no fixed limit or code change. The visible copy and registration-number placeholders are in `src\content\sponsorPage.ts`.
 
 ### Save and publish
 
@@ -129,9 +130,9 @@ The supplied vision and About narrative are approved site content, not sample te
 
 The gallery is Instagram-only for now: no sample imagery, fictional event records, or placeholder descriptions are published there. The former sample archive and album data remain in source for future development but are not imported by the public gallery. The footer notice identifies proposed calendar dates and the Instagram destination, without incorrectly labelling the approved vision or trust story as fictional.
 
-The contact email has not been supplied. Set `site.email` in `src\content\site.ts` to the confirmed public email address to enable the visible `mailto:` link automatically. Until then, the Contact Us page explicitly says the email address has not been published and provides Instagram instead; no address is guessed.
+The public contact email is `info@kalavedike.co.in`, configured in `src\content\site.ts` and shown on the Sponsors page, Contact page and footer.
 
-Sponsor and testimonial content is intentionally placeholder-only. Maintain sponsors in `src\content\sponsors.json` as described above; confirmed sponsors need a bio, HTTPS website and uploaded logo. Placeholder records deliberately have neither fake URLs nor logo images.
+Sponsor testimonials are optional. Maintain sponsor names, bios, websites, logos and approved testimonials in `src\content\sponsors.json`; confirmed sponsors need a bio, HTTPS website and uploaded logo. Placeholder records deliberately have neither fake URLs nor logo images. The separate community-voice carousel on Home remains in `src\content\testimonials.ts`.
 
 Update `src\content\testimonials.ts` with approved quotes, attribution names and context; set `placeholder: false` only after approval. Current text describes where future testimonials will appear and is explicitly not presented as an actual endorsement. The carousel shows one item at a time, wraps with previous/next buttons, supports slide selectors and left/right arrow keys, and never auto-rotates. Empty and single-item collections do not display dead navigation controls.
 
@@ -148,7 +149,8 @@ Keep **event and gallery imagery free of artist faces**. Check supplied files an
 | `site.ts` | Display name/logo, tagline/signature, Instagram link, contact email, approved full vision, program/gallery notice, art-form definitions, local asset helpers |
 | `about.ts` | Complete approved About narrative and performing-art offerings |
 | `trustees.ts` | Five supplied trustee names, Trustee roles, approved biographies, and editable photo/photoAlt fields |
-| `sponsors.json` | Editable sponsor names, bios, websites, logos and placeholder status |
+| `sponsors.json` | Editable sponsor names, bios, websites, logos, approved testimonials and placeholder status |
+| `sponsorPage.ts` | Sponsors page copy and trust/80G/CSR registration-number placeholders |
 | `testimonials.ts` | Clearly labelled testimonial placeholders, or approved quotes and attributions |
 | `events.json` | Editable event dates, times, venues, artist links, photos and proposal status |
 | `events.ts`, `sponsors.ts`, `parseContent.ts` | Validated JSON loaders; no routine editing needed |

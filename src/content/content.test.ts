@@ -11,6 +11,7 @@ import { join } from 'node:path'
 
 describe('site content', () => {
   it('uses the correct brand in initial page metadata', () => {
+    expect(site.email).toBe('info@kalavedike.co.in')
     const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8')
     const document = new DOMParser().parseFromString(html, 'text/html')
     expect(document.title).toBe('Kalavedike | Bringing the arts closer to home.')

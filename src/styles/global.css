@@ -119,6 +119,7 @@ p { line-height: 1.8; }
 .footer-main a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .footer-social p { margin-bottom: 18px; }
 .footer-social > a { display: inline-flex; gap: 22px; font-size: .8rem; }
+.footer-social > .footer-email { display: flex; width: fit-content; margin-top: 12px; }
 .footer-bottom { border-top: 1px solid #e6cd9c38; padding-block: 20px; display: flex; justify-content: space-between; gap: 20px; font-size: .59rem; color: #cbc9b9; }
 .page-intro { padding-block: 65px 56px; border-bottom: 1px solid var(--line); position: relative; }
 .page-intro h1 { font-size: clamp(3.2rem, 5.5vw, 5rem); }
@@ -241,21 +242,30 @@ p { line-height: 1.8; }
 .guide-fields > div + div { margin-top: 15px; }
 .guide-fields dt { font-weight: 600; color: var(--wine); }
 .guide-fields dd { margin: 0; }
-.sponsors-section { padding-block: 35px 55px; }
-.sponsors-section h2 { font-size: 2rem; }
-.sponsor-notice { max-width: 760px; margin-top: 16px; color: var(--muted); font-size: .88rem; }
-.sponsor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-block: 30px; }
-.sponsor-card { border: 1px solid var(--line); background: #fffdf8; min-width: 0; }
-.sponsor-card-content { display: block; height: 100%; }
-a.sponsor-card-content:hover { background: var(--linen); }
-.sponsor-logo { height: 180px; padding: 24px; border-bottom: 1px solid var(--line); }
-.sponsor-logo-placeholder { height: 100%; border: 1px dashed #bda482; background: var(--paper); }
-.sponsor-logo img, .sponsor-logo .artwork-unavailable { width: 100%; height: 100%; object-fit: contain; }
-.sponsor-card-body { padding: 26px; }
-.sponsor-card-body .eyebrow { font-size: .6rem; margin-bottom: 12px; }
-.sponsor-card-body > p:not(.eyebrow) { color: var(--muted); font-size: .85rem; margin-top: 14px; }
-.sponsor-website { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: var(--wine); font-size: .78rem; margin-top: 24px; }
-.sponsor-placeholder .sponsor-website { color: var(--muted); }
+.sponsor-impact { padding-block: 65px; background: var(--linen); border-block: 1px solid var(--line); }
+.sponsor-impact-layout { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 70px; }
+.sponsor-impact-layout h2, .sponsor-contact-inner h2 { font-size: clamp(2rem, 3.2vw, 2.8rem); }
+.sponsor-impact-copy { display: grid; gap: 16px; }
+.sponsor-impact-copy p, .sponsor-trust-intro > p:not(.eyebrow), .sponsor-benefit-card > p, .sponsor-benefit-card li, .sponsor-contact-inner > div:last-child > p, .sponsor-thank-you > p:last-child { color: var(--muted); font-size: .88rem; }
+.sponsor-trust-section { padding-block: 75px; }
+.sponsor-trust-intro { max-width: 760px; margin-bottom: 36px; }
+.sponsor-trust-intro h2 { margin-bottom: 18px; }
+.sponsor-registration { margin-top: 16px; font-weight: 600; }
+.sponsor-benefit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.sponsor-benefit-card { min-width: 0; padding: 28px; border: 1px solid var(--line); border-top: 3px solid var(--wine); background: #fffdf8; }
+.sponsor-benefit-card h3 { font-size: 1.55rem; margin-bottom: 18px; }
+.sponsor-benefit-card p + p { margin-top: 14px; }
+.sponsor-benefit-card ul { padding-left: 20px; margin-top: 14px; }
+.sponsor-benefit-card li + li { margin-top: 8px; }
+.sponsor-contact { padding-block: 66px; background: var(--wine-dark); color: var(--paper); }
+.sponsor-contact-inner { display: grid; grid-template-columns: 1fr 1.15fr; align-items: start; gap: 70px; }
+.sponsor-contact .eyebrow { color: #e6cd9c; }
+.sponsor-contact-inner > div:last-child > p { color: #e5dfd3; }
+.sponsor-contact-inner > div:last-child > p + p { margin-top: 14px; }
+.sponsor-email { margin-top: 24px; background: var(--paper); color: var(--wine); border-color: var(--paper); overflow-wrap: anywhere; }
+.sponsor-email:hover { background: var(--linen); }
+.sponsor-thank-you { padding-block: 55px; max-width: 880px; text-align: center; }
+.sponsor-thank-you > p:last-child { font-family: var(--serif); font-size: 1.35rem; line-height: 1.65; color: var(--wine-dark); }
 .testimonials-section { padding-block: 65px; background: var(--linen); border-block: 1px solid var(--line); }
 .testimonials-layout { display: grid; grid-template-columns: 1fr 1.3fr; align-items: center; gap: 65px; }
 .testimonials-intro > p:not(.eyebrow) { font-size: .9rem; color: var(--muted); margin-top: 24px; }
@@ -267,6 +277,10 @@ a.sponsor-card-content:hover { background: var(--linen); }
 .testimonial-slide blockquote p { font-family: var(--serif); font-size: 1.65rem; line-height: 1.45; color: var(--wine-dark); }
 .testimonial-name { font-size: .85rem; font-weight: 600; }
 .testimonial-context { color: var(--muted); font-size: .75rem; margin-top: 4px; }
+.testimonial-brand { display: flex; align-items: center; gap: 18px; margin-top: 24px; }
+.testimonial-brand-logo, .testimonial-brand-placeholder { width: 68px; height: 68px; flex: none; padding: 8px; border: 1px solid var(--line); background: var(--paper); object-fit: contain; }
+.testimonial-brand-placeholder { border-style: dashed; border-radius: 50%; }
+.testimonial-brand a { display: block; flex: none; }
 .testimonial-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 24px; border-top: 1px solid var(--line); }
 .testimonial-arrow { width: 44px; height: 44px; flex-shrink: 0; border: 1px solid var(--wine); background: transparent; color: var(--wine); }
 .testimonial-arrow:hover { background: var(--linen); }
@@ -348,8 +362,8 @@ a.sponsor-card-content:hover { background: var(--linen); }
   .brand-name { font-size: 1.6rem; }
   .brand > img { width: 44px; height: 44px; }
   .testimonials-layout { grid-template-columns: 1fr; gap: 28px; }
-  .sponsor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .sponsor-card-body { padding: 20px; }
+  .sponsor-benefit-grid { grid-template-columns: 1fr; }
+  .sponsor-impact-layout, .sponsor-contact-inner { gap: 35px; }
   .hero-grid { grid-template-columns: 1fr 1fr; gap: 14px; padding-block: 45px; }
   .hero-copy h1 { font-size: clamp(2.8rem, 7vw, 4rem); }
   .hero-copy > .eyebrow { font-size: .5rem; letter-spacing: .13em; }
@@ -484,7 +498,7 @@ a.sponsor-card-content:hover { background: var(--linen); }
   .gallery-toolbar { flex-direction: column; gap: 22px; }
   .contact-section { grid-template-columns: 1fr; gap: 18px; }
   .contact-card { padding: 24px 20px; }
-  .sponsor-grid { grid-template-columns: 1fr; gap: 22px; }
+  .sponsor-impact-layout, .sponsor-contact-inner { grid-template-columns: 1fr; gap: 24px; }
   .sponsor-logo { height: 160px; }
   .testimonials-section { padding-block: 45px; }
   .testimonial-slide { padding: 24px; min-height: 410px; }

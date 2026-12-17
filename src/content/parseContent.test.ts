@@ -15,7 +15,14 @@ const event = {
   description: 'A classical music evening.',
   tentative: false,
 }
-const sponsor = { id: 'test-sponsor', name: 'Test sponsor', bio: 'A community supporter.', website: 'https://example.com', logo: 'assets/branding/mark.svg' }
+const sponsor = {
+  id: 'test-sponsor',
+  name: 'Test sponsor',
+  bio: 'A community supporter.',
+  website: 'https://example.com',
+  logo: 'assets/branding/mark.svg',
+  testimonial: 'An approved sponsor testimonial.',
+}
 
 describe('editable event JSON', () => {
   it('converts simple IST date/time fields and retains venue, artists and photo', () => {
@@ -85,7 +92,15 @@ describe('editable event JSON', () => {
 
 describe('editable sponsor JSON', () => {
   it('maps bio to the displayed introduction and enables the approved logo and link', () => {
-    expect(parseSponsors([sponsor])).toEqual([{ id: sponsor.id, name: sponsor.name, description: sponsor.bio, website: sponsor.website, logo: sponsor.logo, placeholder: false }])
+    expect(parseSponsors([sponsor])).toEqual([{
+      id: sponsor.id,
+      name: sponsor.name,
+      description: sponsor.bio,
+      testimonial: sponsor.testimonial,
+      website: sponsor.website,
+      logo: sponsor.logo,
+      placeholder: false,
+    }])
     expect(parseSponsors([{ id: 'placeholder', name: 'Sponsor name', bio: 'Bio to follow.', placeholder: true }])[0].placeholder).toBe(true)
     expect(parseSponsors([])).toEqual([])
   })
@@ -96,6 +111,7 @@ describe('editable sponsor JSON', () => {
     [{ logo: '' }, '.logo'],
     [{ logo: '/assets/logo.jpg' }, '.logo'],
     [{ bio: '' }, '.bio'],
+    [{ testimonial: 1 }, '.testimonial'],
     [{ placeholder: true }, 'placeholder to false'],
     [{ description: 'Wrong key' }, 'unknown field'],
   ])('rejects incomplete or unsafe sponsor updates %j', (update, message) => {

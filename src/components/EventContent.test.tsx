@@ -1,10 +1,9 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { expect, it } from 'vitest'
-import { parseEvents, parseSponsors } from '../content/parseContent'
+import { parseEvents } from '../content/parseContent'
 import { EventCard } from './EventCard'
 import { EventDetails } from './EventDetails'
-import { SponsorCard } from './SponsorCard'
 
 const data = {
   id: 'test-concert', title: 'Test concert', artForm: 'Carnatic music', date: '2027-01-23',
@@ -51,12 +50,4 @@ it('shows a small artist photo when supplied and initials otherwise', () => {
   expect(screen.getByRole('img', { name: 'Portrait of Test artist' })).toHaveAttribute('src', expect.stringContaining('assets/artists/test.jpg'))
   expect(container.querySelector('.artist-initials')).toHaveTextContent('AA')
   expect(screen.getByRole('link', { name: /Test artist/ })).toHaveAttribute('href', 'https://example.com/performer')
-})
-
-it('renders a sponsor bio, linked website and logo directly from JSON-shaped data', () => {
-  const [sponsor] = parseSponsors([{ id: 'test-sponsor', name: 'Test sponsor', bio: 'Supporting local performing arts.', website: 'https://example.com', logo: 'assets/branding/mark.svg' }])
-  render(<SponsorCard sponsor={sponsor} />)
-  expect(screen.getByText('Supporting local performing arts.')).toBeInTheDocument()
-  expect(screen.getByRole('link')).toHaveAttribute('href', 'https://example.com')
-  expect(screen.getByRole('img', { name: 'Test sponsor logo' })).toHaveAttribute('src', expect.stringContaining('assets/branding/mark.svg'))
 })

@@ -45,6 +45,7 @@ export type Sponsor = {
   id: string
   name: string
   description: string
+  testimonial?: string
 } & (
   | { placeholder: true; website?: never; logo?: never }
   | { placeholder: false; website: `https://${string}`; logo: string }
@@ -56,4 +57,8 @@ export interface Testimonial {
   name: string
   context: string
   placeholder: boolean
+  logo?: string
+  logoAlt?: string
+  logoPlaceholder?: boolean
+  website?: string
 }

@@ -172,34 +172,44 @@ test('sponsors page reflects configured records and only links confirmed sponsor
   await page.goto('/#/sponsors')
   const main = page.getByRole('main')
   await expect(page).toHaveTitle('Sponsors | Kalavedike')
-  await expect(main.getByRole('heading', { level: 1, name: 'Our sponsors', exact: true })).toBeVisible()
+  await expect(main.getByRole('heading', { level: 1, name: 'Support the arts', exact: true })).toBeVisible()
   expect(sponsors).toHaveLength(sponsorRecords.length)
-  await expect(main.locator('.sponsor-card')).toHaveCount(sponsors.length)
-  if (sponsors.some((sponsor) => sponsor.placeholder)) await expect(main.getByText(/not confirmed sponsors/)).toBeVisible()
-  else await expect(main.getByText(/not confirmed sponsors/)).toHaveCount(0)
-  if (!sponsors.length) await expect(main.getByText('Sponsor details will be shared here when available.')).toBeVisible()
+  const carousel = main.getByRole('region', { name: 'Our sponsors and supporters.' })
+  await expect(carousel.locator('.testimonial-slide')).toHaveCount(sponsors.length ? 1 : 0)
+  await expect(main.getByRole('link', { name: 'info@kalavedike.co.in' })).toHaveAttribute('href', 'mailto:info@kalavedike.co.in')
+  await expect(main.getByText(/Thank you for thinking of Kalavedike/)).toBeVisible()
+  if (sponsors.some((sponsor) => sponsor.placeholder || !sponsor.testimonial)) {
+    await expect(carousel.getByText(/not a real testimonial or endorsement/)).toBeVisible()
+  } else {
+    await expect(carousel.getByText(/not a real testimonial or endorsement/)).toHaveCount(0)
+  }
+  if (!sponsors.length) await expect(main.getByText('Community stories will be shared here when available.')).toBeVisible()
   for (const [index, sponsor] of sponsors.entries()) {
-    const card = main.locator('.sponsor-card').nth(index)
-    await expect(card.getByRole('heading', { name: sponsor.name, exact: true })).toBeVisible()
-    await expect(card).toContainText(sponsor.description)
+    if (index > 0) await carousel.getByRole('button', { name: `Show testimonial ${index + 1}` }).click()
+    const slide = carousel.locator('.testimonial-slide')
+    await expect(slide.getByText(sponsor.name, { exact: true })).toBeVisible()
+    await expect(slide).toContainText(sponsor.description)
     if (sponsor.placeholder) {
-      await expect(card.getByRole('img', { name: 'Blank sponsor logo placeholder', exact: true })).toBeVisible()
-      await expect(card.locator('img, a')).toHaveCount(0)
-      await expect(card.getByText('Website to be added', { exact: true })).toBeVisible()
+      await expect(slide.getByRole('img', { name: `Logo placeholder for ${sponsor.name}`, exact: true })).toBeVisible()
+      await expect(slide.locator('img, a')).toHaveCount(0)
     } else {
-      const link = card.getByRole('link', { name: `Visit ${sponsor.name} website (opens in a new tab)`, exact: true })
+      const link = slide.getByRole('link', { name: `Visit ${sponsor.name} website (opens in a new tab)`, exact: true })
       await expect(link).toHaveAttribute('href', sponsor.website)
       await expect(link).toHaveAttribute('target', '_blank')
       await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
-      await expect(card.getByRole('img', { name: `${sponsor.name} logo`, exact: true })).toBeVisible()
+      await expect(slide.getByRole('img', { name: `${sponsor.name} logo`, exact: true })).toBeVisible()
+      if (sponsor.testimonial) await expect(slide).toContainText(sponsor.testimonial)
+      else await expect(slide).toContainText('An approved sponsor testimonial will be added here.')
     }
+  }
+  if (sponsors.length > 1) {
+    await carousel.getByRole('button', { name: 'Show testimonial 2' }).click()
+    await expect(carousel.getByRole('group', { name: `2 of ${sponsors.length}` })).toBeVisible()
   }
   await loadImages(page)
   const path = join(artifacts, `kalavedike-sponsors-${testInfo.project.name}.png`)
   await page.screenshot({ path, fullPage: true, animations: 'disabled' })
   await testInfo.attach('Configured sponsors page', { path, contentType: 'image/png' })
-  await main.getByRole('link', { name: /Get in touch about sponsorship/ }).click()
-  await expect(page).toHaveURL(/#\/contact$/)
 })
 
 test('JSON fixtures: event details and sponsors render editable times, venues, links and images', async ({ page, context }, testInfo) => {
@@ -213,6 +223,7 @@ test('JSON fixtures: event details and sponsors render editable times, venues, l
   const sponsor = {
     id: 'json-sponsor', name: 'JSON sponsor fixture', bio: 'A short sponsor bio supplied through JSON.',
     website: 'https://example.com/sponsor', logo: 'assets/branding/mark.svg', placeholder: false,
+    testimonial: 'A sponsor-approved quote supplied through JSON.',
   }
   await page.route('**/src/content/events.json*', (route) => route.fulfill({
     contentType: 'application/javascript', body: `export default ${JSON.stringify([event])}`,
@@ -243,12 +254,14 @@ test('JSON fixtures: event details and sponsors render editable times, venues, l
   await expect(artistPage).toHaveURL(event.artists[0].url)
   await artistPage.close()
   await page.goto('/#/sponsors')
-  await expect(page.getByText(sponsor.bio, { exact: true })).toBeVisible()
+  const sponsorSlide = page.getByRole('region', { name: 'Our sponsors and supporters.' }).locator('.testimonial-slide')
+  await expect(sponsorSlide.getByText(sponsor.bio, { exact: true })).toBeVisible()
+  await expect(sponsorSlide.getByText(sponsor.testimonial, { exact: true })).toBeVisible()
   await expect(page.getByRole('img', { name: `${sponsor.name} logo`, exact: true })).toBeVisible()
-  await expect(page.locator('.sponsor-notice')).toHaveCount(0)
+  await expect(page.getByText(/not a real testimonial or endorsement/)).toHaveCount(0)
   await loadImages(page)
   const sponsorPopup = page.waitForEvent('popup')
-  await page.getByRole('link', { name: `Visit ${sponsor.name} website (opens in a new tab)`, exact: true }).click()
+  await sponsorSlide.getByRole('link', { name: `Visit ${sponsor.name} website (opens in a new tab)`, exact: true }).click()
   const sponsorPage = await sponsorPopup
   await expect(sponsorPage).toHaveURL(sponsor.website)
   await sponsorPage.close()
@@ -393,7 +406,7 @@ test('gallery opens Instagram without placeholder thumbnails or sample content',
   await expect(page.getByRole('dialog')).toHaveCount(0)
 })
 
-test('contact page is reachable from the footer and honestly identifies the unpublished email', async ({ page }) => {
+test('contact page is reachable from the footer and displays the configured contact email', async ({ page }) => {
   await page.goto('/#/gallery')
   await page.getByRole('navigation', { name: 'Footer navigation' }).getByRole('link', { name: 'Contact us', exact: true }).click()
   await expect(page).toHaveURL(/#\/contact$/)
@@ -401,8 +414,8 @@ test('contact page is reachable from the footer and honestly identifies the unpu
   const main = page.getByRole('main')
   await expect(main.getByRole('heading', { level: 1, name: 'Contact us', exact: true })).toBeVisible()
   await expect(main.getByRole('heading', { name: 'Write to us', exact: true })).toBeVisible()
-  await expect(main.getByText(/Our email address has not been published yet/)).toBeVisible()
-  await expect(main.locator('a[href^="mailto:"]')).toHaveCount(0)
+  await expect(main.getByRole('link', { name: 'info@kalavedike.co.in', exact: true })).toHaveAttribute('href', 'mailto:info@kalavedike.co.in')
+  await expect(page.getByRole('contentinfo').getByRole('link', { name: 'info@kalavedike.co.in', exact: true })).toHaveAttribute('href', 'mailto:info@kalavedike.co.in')
   await expect(main.getByRole('link', { name: /@bellezeakalavedike/ })).toHaveAttribute('href', 'https://www.instagram.com/bellezeakalavedike/')
 })
 
