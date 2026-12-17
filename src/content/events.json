@@ -101,7 +101,9 @@
     "artists": [
       {
         "name": "Ramana Balachandhran",
-        "url": "https://ramanabalachandhran.com/"
+        "url": "https://ramanabalachandhran.com/",
+        "photo": "assets/artists/ramana-balachandhran.jpg",
+        "photoAlt": "Portrait of Ramana Balachandhran"
       }
     ],
     "photo": "",
